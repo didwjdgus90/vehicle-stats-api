@@ -33,6 +33,10 @@ class StatsController {
         } catch (DateTimeParseException ex) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid calendar month");
         }
-        return repository.find(ym, region.strip(), type.strip());
+        FilterIds ids = repository.lookup(region.strip(), type.strip());
+        if (ids.regionId() == null || ids.typeId() == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Unknown region or vehicle type");
+        }
+        return repository.find(ym, ids);
     }
 }

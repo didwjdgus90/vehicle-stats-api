@@ -51,6 +51,11 @@ class StatsApiTest {
             .andExpect(status().isBadRequest());
     }
 
+    @Test void unknownRegionOrTypeReturnsNotFound() throws Exception {
+        query("202602", "서울시", "승용").andExpect(status().isNotFound());
+        query("202602", "서울", "미등록차종").andExpect(status().isNotFound());
+    }
+
     @Test void groupsRowsOfSameUsage() throws Exception {
         query("202602", "예시지역", "승용").andExpect(status().isOk())
             .andExpect(jsonPath("$.length()").value(1)).andExpect(jsonPath("$[0].total").value(10));

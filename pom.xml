@@ -42,24 +42,7 @@
     </dependency>
   </dependencies>
   <build>
-    <sourceDirectory>${project.basedir}</sourceDirectory>
-    <testSourceDirectory>${project.basedir}</testSourceDirectory>
-    <resources>
-      <resource>
-        <directory>${project.basedir}</directory>
-        <includes><include>schema.sql</include><include>application.properties</include></includes>
-      </resource>
-    </resources>
     <plugins>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-compiler-plugin</artifactId>
-        <configuration>
-          <includes><include>Stats*.java</include></includes>
-          <excludes><exclude>*Test.java</exclude></excludes>
-          <testIncludes><testInclude>*Test.java</testInclude></testIncludes>
-        </configuration>
-      </plugin>
       <plugin>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-maven-plugin</artifactId>
